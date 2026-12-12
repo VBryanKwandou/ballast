@@ -1,7 +1,8 @@
 // Reads an owner's SPL token balances on Solana mainnet and keeps the mints Ballast tracks.
 import { send, query, origin, isAddress } from "./_shared.js";
 
-const PROGRAMS = ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PQnF5gfTgDnpJ"];
+// SPL Token and Token-2022 program ids (same values as @solana/spl-token TOKEN_PROGRAM_ID and TOKEN_2022_PROGRAM_ID).
+export const PROGRAMS = ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"];
 
 export default async function handler(req, res) {
   const { owner } = query(req);
