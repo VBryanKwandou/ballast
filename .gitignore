@@ -7,3 +7,9 @@ dist/
 *.log
 secrets/
 .cache/
+
+# video production: licensed music, renders and frame dumps stay out of git
+video/assets/music/
+video/build/
+video/out/
+video/assets/vo/*.wav

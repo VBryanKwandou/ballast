@@ -1,0 +1,27 @@
+{
+ "key": "4bee7dba35ff",
+ "text": "Sorted by net yield, four tokens carry real weight. Raydium at seven point two percent. Jupiter at five point four. Then Orca and Metaplex.",
+ "duration": 9.002,
+ "words": [
+  {
+   "w": "Sorted by net yield, four tokens carry real weight.",
+   "t": -0.092,
+   "d": 3.444
+  },
+  {
+   "w": "Raydium at seven point two percent.",
+   "t": 3.302,
+   "d": 2.292
+  },
+  {
+   "w": "Jupiter at five point four.",
+   "t": 5.593,
+   "d": 1.9
+  },
+  {
+   "w": "Then Orca and Metaplex.",
+   "t": 7.493,
+   "d": 1.814
+  }
+ ]
+}

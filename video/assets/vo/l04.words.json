@@ -1,0 +1,22 @@
+{
+ "key": "b2ff14d7c790",
+ "text": "A buyback smaller than the new supply isn't a yield. It's a leak. And no screen puts the two numbers side by side.",
+ "duration": 6.69,
+ "words": [
+  {
+   "w": "A buyback smaller than the new supply isn't a yield.",
+   "t": -0.093,
+   "d": 3.113
+  },
+  {
+   "w": "It's a leak.",
+   "t": 2.97,
+   "d": 1.029
+  },
+  {
+   "w": "And no screen puts the two numbers side by side.",
+   "t": 3.999,
+   "d": 2.99
+  }
+ ]
+}

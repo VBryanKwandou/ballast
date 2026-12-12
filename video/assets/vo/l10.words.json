@@ -1,0 +1,22 @@
+{
+ "key": "5ae5de0831de",
+ "text": "Not on the board? Paste the mint address of any Solana token. Ballast looks it up through the CoinGecko API, and runs the same math, live.",
+ "duration": 8.055,
+ "words": [
+  {
+   "w": "Not on the board?",
+   "t": -0.094,
+   "d": 1.152
+  },
+  {
+   "w": "Paste the mint address of any Solana token.",
+   "t": 1.008,
+   "d": 2.61
+  },
+  {
+   "w": "Ballast looks it up through the CoinGecko API, and runs the same math, live.",
+   "t": 3.618,
+   "d": 4.718
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "key": "08d529eed27e",
+ "text": "The snapshot behind this board is hashed and stamped on Solana devnet. Press verify, and your browser checks the data against the chain.",
+ "duration": 7.271,
+ "words": [
+  {
+   "w": "The snapshot behind this board is hashed and stamped on Solana devnet.",
+   "t": -0.094,
+   "d": 4.154
+  },
+  {
+   "w": "Press verify, and your browser checks the data against the chain.",
+   "t": 4.01,
+   "d": 3.529
+  }
+ ]
+}

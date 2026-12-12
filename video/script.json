@@ -1,0 +1,97 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "+2%",
+  "note": "Numbers come from public/data/snapshot.json (2026-12-11 17:33 UTC), the snapshot stamped on Solana devnet. Text is what the voice reads; caption is what appears on screen.",
+  "lines": [
+    {
+      "id": "l01",
+      "scene": "hook",
+      "text": "A hundred and four percent a year.",
+      "caption": "104% a year."
+    },
+    {
+      "id": "l02",
+      "scene": "hook",
+      "text": "That's what ORE pays its holders in buybacks, on paper. What holders actually kept was minus nineteen percent.",
+      "caption": "That's what ORE pays its holders in buybacks, on paper. What holders actually kept: −19%."
+    },
+    {
+      "id": "l03",
+      "scene": "problem",
+      "text": "Over the last ninety days, annualised, ORE paid its holders thirty-nine point eight million dollars, mostly by buying back and burning tokens. It also minted forty-seven million dollars' worth of new ORE.",
+      "caption": "Last 90 days, annualised: ORE paid holders $39.8M, mostly through buyback and burn. It also minted $47.1M of new ORE."
+    },
+    {
+      "id": "l04",
+      "scene": "problem",
+      "text": "A buyback smaller than the new supply isn't a yield. It's a leak. And no screen puts the two numbers side by side.",
+      "caption": "A buyback smaller than the new supply isn't a yield. It's a leak. No screen puts the two side by side."
+    },
+    {
+      "id": "l05",
+      "scene": "formula",
+      "text": "Ballast puts them side by side. It takes what a token pays its holders, from DefiLlama, subtracts the value of new tokens, from CoinGecko's supply history, and divides by market cap. What's left is net holder yield: the part you keep.",
+      "caption": "Ballast puts them side by side: holder payouts (DefiLlama) minus the value of new tokens (CoinGecko supply history), over market cap."
+    },
+    {
+      "id": "l06",
+      "scene": "hero",
+      "text": "This is Ballast. Sixteen Solana protocol tokens, ninety days of data, annualised.",
+      "caption": "16 Solana protocol tokens. 90 days of data, annualised."
+    },
+    {
+      "id": "l07",
+      "scene": "board",
+      "text": "Sorted by net yield, four tokens carry real weight. Raydium at seven point two percent. Jupiter at five point four. Then Orca and Metaplex.",
+      "caption": "Four carry real weight: Raydium 7.2%, Jupiter 5.4%, then Orca and Metaplex."
+    },
+    {
+      "id": "l08",
+      "scene": "board",
+      "text": "Five tokens are traps. They look cheap on buybacks, then give it back in new supply. Meteora shows six and a half percent. Net, it's minus eight point six.",
+      "caption": "Five are traps. Meteora shows 6.5%. Net: −8.6%."
+    },
+    {
+      "id": "l09",
+      "scene": "sheet",
+      "text": "Open any token to see the working: what holders were paid, what new supply cost them, and how much of the payout it ate.",
+      "caption": "Open any token to see the working."
+    },
+    {
+      "id": "l10",
+      "scene": "check",
+      "text": "Not on the board? Paste the mint address of any Solana token. Ballast looks it up through the CoinGecko API, and runs the same math, live.",
+      "caption": "Paste any Solana token's mint address. Live lookup through the CoinGecko API."
+    },
+    {
+      "id": "l11",
+      "scene": "wallet",
+      "text": "Or check a wallet. Paste an address, or connect Phantom, Sol-flare, or another Solana wallet. Ballast reads your balances from Solana main net and scores what you hold. It's read-only. Nothing to sign.",
+      "caption": "Paste an address or connect a wallet. Balances read from Solana mainnet. Read-only, nothing to sign."
+    },
+    {
+      "id": "l12",
+      "scene": "backtest",
+      "text": "We also tested it. Every thirty days since early 2025, tokens with positive net yield beat the rest by seven and a half points over the next ninety days. But the windows overlap, so a t-stat of one point two is a hint, not proof. Ballast shows what you're being paid, not where price goes.",
+      "caption": "Positive net yield beat the rest by 7.5 points over 90 days. Overlapping windows, t = 1.2: a hint, not proof."
+    },
+    {
+      "id": "l13",
+      "scene": "proof",
+      "text": "The snapshot behind this board is hashed and stamped on Solana devnet. Press verify, and your browser checks the data against the chain.",
+      "caption": "The snapshot is hashed and stamped on Solana devnet. Press verify to check it against the chain."
+    },
+    {
+      "id": "l14",
+      "scene": "theme",
+      "text": "Light or dark, in two hundred and forty-nine languages.",
+      "caption": "Light or dark. 249 languages."
+    },
+    {
+      "id": "l15",
+      "scene": "end",
+      "text": "Before you buy a token for its yield, subtract the new supply. Ballast. Free, at ballast-yield dot vercel dot app.",
+      "caption": "Before you buy a token for its yield, subtract the new supply."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "key": "5ca24bacc62c",
+ "text": "We also tested it. Every thirty days since early 2025, tokens with positive net yield beat the rest by seven and a half points over the next ninety days. But the windows overlap, so a t-stat of one point two is a hint, not proof. Ballast shows what you're being paid, not where price goes.",
+ "duration": 17.535,
+ "words": [
+  {
+   "w": "We also tested it.",
+   "t": -0.097,
+   "d": 1.471
+  },
+  {
+   "w": "Every thirty days since early 2025, tokens with positive net yield beat the rest by seven and a half points over the next ninety days.",
+   "t": 1.323,
+   "d": 8.309
+  },
+  {
+   "w": "But the windows overlap, so a t-stat of one point two is a hint, not proof.",
+   "t": 9.632,
+   "d": 4.963
+  },
+  {
+   "w": "Ballast shows what you're being paid, not where price goes.",
+   "t": 14.595,
+   "d": 3.223
+  }
+ ]
+}

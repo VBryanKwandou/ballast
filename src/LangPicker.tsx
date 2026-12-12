@@ -3,7 +3,7 @@ import { MACHINE, REVIEWED, DICTS, LANG_COUNT, isMachine, nativeName, useI18n } 
 
 type Item = { code: string; native: string; english: string; reviewed: boolean };
 
-/** Searchable language picker: four hand-checked languages first, then every machine translation. */
+/** Searchable language picker: the two hand-checked languages first, then every machine translation. */
 export function LangPicker() {
   const { t, lang, setLang, loading } = useI18n();
   const [open, setOpen] = useState(false);

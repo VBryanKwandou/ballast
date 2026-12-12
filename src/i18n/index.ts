@@ -19,7 +19,39 @@ export const isRTL = (code: string) => RTL.has(code) || RTL.has(code.split("-")[
 export const isMachine = (code: string) => !DICTS[code];
 const known = (v: string | null | undefined): v is Lang => !!v && (!!DICTS[v] || MACHINE.some((m) => m.code === v));
 
-/** ?lang= wins, then the saved choice, then English. */
+// Browser tags whose code differs from the translation file name.
+const ALIAS: Record<string, string> = { zh: "zh-CN", "zh-hk": "zh-TW", "zh-mo": "zh-TW", "zh-hant": "zh-TW", "zh-hans": "zh-CN", he: "iw", jv: "jw", nb: "no", nn: "no", fil: "tl" };
+
+/** Match one browser tag ("fr-CA", "pt-BR", "zh-Hant-TW") to a language we ship. */
+export function matchTag(tag: string): Lang | null {
+  const lower = tag.trim().toLowerCase();
+  if (!lower) return null;
+  const parts = lower.split("-");
+  const tries = [lower, parts.slice(0, 2).join("-"), parts[0]];
+  for (const t of tries) {
+    const a = ALIAS[t];
+    if (a && known(a)) return a;
+    const exact = Object.keys(DICTS).find((c) => c === t) ?? MACHINE.find((m) => m.code.toLowerCase() === t)?.code;
+    if (exact) return exact;
+  }
+  return null;
+}
+
+/** The visitor's own language, read from the browser's language list; English when nothing matches. */
+export function browserLang(): Lang {
+  try {
+    const list = navigator.languages?.length ? navigator.languages : [navigator.language];
+    for (const tag of list) {
+      const m = tag && matchTag(tag);
+      if (m) return m;
+    }
+  } catch {
+    /* no navigator */
+  }
+  return "en";
+}
+
+/** ?lang= wins, then a choice the visitor made in the picker, then the browser's language, then English. */
 export function initialLang(): Lang {
   try {
     const q = new URLSearchParams(window.location.search).get("lang");
@@ -32,12 +64,12 @@ export function initialLang(): Lang {
   } catch {
     /* storage blocked: fall through */
   }
-  return "en";
+  return browserLang();
 }
 
-export function persistLang(l: Lang) {
+export function persistLang(l: Lang, save = true) {
   try {
-    localStorage.setItem(KEY, l);
+    if (save) localStorage.setItem(KEY, l);
   } catch {
     /* ignore */
   }

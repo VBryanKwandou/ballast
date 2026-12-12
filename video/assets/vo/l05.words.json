@@ -1,0 +1,22 @@
+{
+ "key": "d0eb6ad714e4",
+ "text": "Ballast puts them side by side. It takes what a token pays its holders, from DefiLlama, subtracts the value of new tokens, from CoinGecko's supply history, and divides by market cap. What's left is net holder yield: the part you keep.",
+ "duration": 13.95,
+ "words": [
+  {
+   "w": "Ballast puts them side by side.",
+   "t": -0.103,
+   "d": 2.181
+  },
+  {
+   "w": "It takes what a token pays its holders, from DefiLlama, subtracts the value of new tokens, from CoinGecko's supply history, and divides by market cap.",
+   "t": 2.029,
+   "d": 9.13
+  },
+  {
+   "w": "What's left is net holder yield: the part you keep.",
+   "t": 11.159,
+   "d": 3.076
+  }
+ ]
+}

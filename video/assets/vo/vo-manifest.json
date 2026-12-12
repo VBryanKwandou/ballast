@@ -1,0 +1,97 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+2%",
+ "lines": [
+  {
+   "id": "l01",
+   "scene": "hook",
+   "duration": 1.572,
+   "caption": "104% a year."
+  },
+  {
+   "id": "l02",
+   "scene": "hook",
+   "duration": 6.17,
+   "caption": "That's what ORE pays its holders in buybacks, on paper. What holders actually kept: \u221219%."
+  },
+  {
+   "id": "l03",
+   "scene": "problem",
+   "duration": 11.716,
+   "caption": "Last 90 days, annualised: ORE paid holders $39.8M, mostly through buyback and burn. It also minted $47.1M of new ORE."
+  },
+  {
+   "id": "l04",
+   "scene": "problem",
+   "duration": 6.69,
+   "caption": "A buyback smaller than the new supply isn't a yield. It's a leak. No screen puts the two side by side."
+  },
+  {
+   "id": "l05",
+   "scene": "formula",
+   "duration": 13.95,
+   "caption": "Ballast puts them side by side: holder payouts (DefiLlama) minus the value of new tokens (CoinGecko supply history), over market cap."
+  },
+  {
+   "id": "l06",
+   "scene": "hero",
+   "duration": 5.198,
+   "caption": "16 Solana protocol tokens. 90 days of data, annualised."
+  },
+  {
+   "id": "l07",
+   "scene": "board",
+   "duration": 9.002,
+   "caption": "Four carry real weight: Raydium 7.2%, Jupiter 5.4%, then Orca and Metaplex."
+  },
+  {
+   "id": "l08",
+   "scene": "board",
+   "duration": 9.68,
+   "caption": "Five are traps. Meteora shows 6.5%. Net: \u22128.6%."
+  },
+  {
+   "id": "l09",
+   "scene": "sheet",
+   "duration": 6.518,
+   "caption": "Open any token to see the working."
+  },
+  {
+   "id": "l10",
+   "scene": "check",
+   "duration": 8.055,
+   "caption": "Paste any Solana token's mint address. Live lookup through the CoinGecko API."
+  },
+  {
+   "id": "l11",
+   "scene": "wallet",
+   "duration": 12.122,
+   "caption": "Paste an address or connect a wallet. Balances read from Solana mainnet. Read-only, nothing to sign."
+  },
+  {
+   "id": "l12",
+   "scene": "backtest",
+   "duration": 17.535,
+   "caption": "Positive net yield beat the rest by 7.5 points over 90 days. Overlapping windows, t = 1.2: a hint, not proof."
+  },
+  {
+   "id": "l13",
+   "scene": "proof",
+   "duration": 7.271,
+   "caption": "The snapshot is hashed and stamped on Solana devnet. Press verify to check it against the chain."
+  },
+  {
+   "id": "l14",
+   "scene": "theme",
+   "duration": 3.09,
+   "caption": "Light or dark. 249 languages."
+  },
+  {
+   "id": "l15",
+   "scene": "end",
+   "duration": 7.267,
+   "caption": "Before you buy a token for its yield, subtract the new supply."
+  }
+ ],
+ "speech_total": 125.84
+}

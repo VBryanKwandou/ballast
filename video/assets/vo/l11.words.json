@@ -1,0 +1,32 @@
+{
+ "key": "dc08135f28d3",
+ "text": "Or check a wallet. Paste an address, or connect Phantom, Sol-flare, or another Solana wallet. Ballast reads your balances from Solana main net and scores what you hold. It's read-only. Nothing to sign.",
+ "duration": 12.122,
+ "words": [
+  {
+   "w": "Or check a wallet.",
+   "t": -0.099,
+   "d": 1.275
+  },
+  {
+   "w": "Paste an address, or connect Phantom, Sol-flare, or another Solana wallet.",
+   "t": 1.126,
+   "d": 4.939
+  },
+  {
+   "w": "Ballast reads your balances from Solana main net and scores what you hold.",
+   "t": 6.065,
+   "d": 4.056
+  },
+  {
+   "w": "It's read-only.",
+   "t": 10.121,
+   "d": 1.115
+  },
+  {
+   "w": "Nothing to sign.",
+   "t": 11.236,
+   "d": 1.164
+  }
+ ]
+}

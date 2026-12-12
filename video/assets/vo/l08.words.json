@@ -1,0 +1,27 @@
+{
+ "key": "6b4afdd93a2f",
+ "text": "Five tokens are traps. They look cheap on buybacks, then give it back in new supply. Meteora shows six and a half percent. Net, it's minus eight point six.",
+ "duration": 9.68,
+ "words": [
+  {
+   "w": "Five tokens are traps.",
+   "t": -0.1,
+   "d": 1.765
+  },
+  {
+   "w": "They look cheap on buybacks, then give it back in new supply.",
+   "t": 1.614,
+   "d": 3.26
+  },
+  {
+   "w": "Meteora shows six and a half percent.",
+   "t": 4.874,
+   "d": 2.61
+  },
+  {
+   "w": "Net, it's minus eight point six.",
+   "t": 7.484,
+   "d": 2.5
+  }
+ ]
+}

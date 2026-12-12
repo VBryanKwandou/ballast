@@ -1,0 +1,17 @@
+{
+ "key": "3d413be2f2fd",
+ "text": "This is Ballast. Sixteen Solana protocol tokens, ninety days of data, annualised.",
+ "duration": 5.198,
+ "words": [
+  {
+   "w": "This is Ballast.",
+   "t": -0.099,
+   "d": 1.299
+  },
+  {
+   "w": "Sixteen Solana protocol tokens, ninety days of data, annualised.",
+   "t": 1.15,
+   "d": 4.35
+  }
+ ]
+}

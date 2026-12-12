@@ -15,14 +15,14 @@ export default function App() {
   const [lang, setLangState] = useState<Lang>(initialLang);
   const [dict, setDict] = useState<Dict>(DICTS[lang] ?? en);
   const [loading, setLoading] = useState<Lang | null>(null);
-  const setLang = (l: Lang) => {
+  const setLang = (l: Lang, save = true) => {
     setLoading(l);
     loadDict(l)
-      .then((d) => { setDict(d); setLangState(l); persistLang(l); })
+      .then((d) => { setDict(d); setLangState(l); persistLang(l, save); })
       .catch(() => {})
       .finally(() => setLoading(null));
   };
-  useEffect(() => { if (!DICTS[lang]) setLang(lang); else persistLang(lang); /* eslint-disable-next-line */ }, []);
+  useEffect(() => { if (!DICTS[lang]) setLang(lang, false); else persistLang(lang, false); /* eslint-disable-next-line */ }, []);
   const f = useMemo(() => fmt(localeOf(lang)), [lang]);
 
   const [snap, setSnap] = useState<Snapshot | null>(null);
