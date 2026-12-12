@@ -1,0 +1,11 @@
+{
+ "cluster": "devnet",
+ "signature": "26yj9oDFDsNoADikm5RkRwTFvT8s4JFGYM98NnsAg1gSdJbUV62Qpr9zQ6wzeaCuoWZP5uApsmDC8vCHv9XccY8q",
+ "slot": 531982810,
+ "memo": "ballast:v1 snapshot=08ceabc60b651cf44a442a3d986b4a6fa04865fffe803d8125d7c626249dcf70 backtest=87081ed548c1c9bac6dae0f37fe468a649e2c130477254ea87385982c93bb4f1 at=2026-12-11T17:33:21.562Z",
+ "snapshotSha256": "08ceabc60b651cf44a442a3d986b4a6fa04865fffe803d8125d7c626249dcf70",
+ "backtestSha256": "87081ed548c1c9bac6dae0f37fe468a649e2c130477254ea87385982c93bb4f1",
+ "snapshotAt": "2026-12-11T17:33:21.562Z",
+ "signer": "AUo5JFnRhLtD6PJaWDj98M2ZmHWbLPcrKiR2QPY95AG7",
+ "stampedAt": "2026-12-11T17:47:33.715Z"
+}
