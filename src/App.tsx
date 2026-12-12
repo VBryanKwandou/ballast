@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { I18nCtx, initialLang, loadDict, localeOf, persistLang, DICTS, type Lang, type Dict } from "./i18n";
+import { I18nCtx, initialLang, hasChoice, geoLang, loadDict, localeOf, persistLang, DICTS, type Lang, type Dict } from "./i18n";
 import en from "./i18n/en";
 import { LangPicker } from "./LangPicker";
 import { ThemeToggle } from "./ThemeToggle";
@@ -22,7 +22,14 @@ export default function App() {
       .catch(() => {})
       .finally(() => setLoading(null));
   };
-  useEffect(() => { if (!DICTS[lang]) setLang(lang, false); else persistLang(lang, false); /* eslint-disable-next-line */ }, []);
+  useEffect(() => {
+    if (!DICTS[lang]) setLang(lang, false);
+    else persistLang(lang, false);
+    // First visit: open in the language of the visitor's country (US -> English). Never saved, and a
+    // pick made in the menu meanwhile wins.
+    if (!hasChoice()) geoLang().then((g) => { if (g && g !== lang && !hasChoice()) setLang(g, false); });
+    /* eslint-disable-next-line */
+  }, []);
   const f = useMemo(() => fmt(localeOf(lang)), [lang]);
 
   const [snap, setSnap] = useState<Snapshot | null>(null);

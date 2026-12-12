@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 import en, { type Dict } from "./en";
 import id from "./id";
 import machineList from "./machine-list.json";
+import { languageFor } from "./geo";
 
 // Two languages are written and checked by hand. Everything else is machine-translated at build
 // time (scripts/translate.mjs) into public/i18n/<code>.json and loaded only when picked.
@@ -49,6 +50,32 @@ export function browserLang(): Lang {
     /* no navigator */
   }
   return "en";
+}
+
+/** True when the visitor chose a language: ?lang= in the URL or a pick saved from the menu. */
+export function hasChoice(): boolean {
+  try {
+    return known(new URLSearchParams(window.location.search).get("lang")) || known(localStorage.getItem(KEY));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The language for the visitor's country (from /api/locale, which reads Vercel's geo header), with a
+ * browser language spoken in that country preferred. Null when the country is unknown, for example
+ * on a local dev server, so the browser language from initialLang() stays.
+ */
+export async function geoLang(): Promise<Lang | null> {
+  try {
+    const r = await fetch("/api/locale", { cache: "no-store" });
+    if (!r.ok) return null;
+    const { country } = (await r.json()) as { country: string | null };
+    const list = navigator.languages?.length ? navigator.languages : [navigator.language];
+    return languageFor(country, list, matchTag);
+  } catch {
+    return null;
+  }
 }
 
 /** ?lang= wins, then a choice the visitor made in the picker, then the browser's language, then English. */

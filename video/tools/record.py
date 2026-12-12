@@ -320,6 +320,9 @@ async def main():
         ctx = await browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=1, color_scheme="dark",
                                         locale="en-US", timezone_id="UTC")
         await ctx.route("**/api/snapshot*", lambda route: route.abort())
+        # This machine's IP is Indonesian, so /api/locale would open the site in Indonesian. Record what a
+        # visitor from the US sees.
+        await ctx.route("**/api/locale*", lambda route: route.fulfill(status=200, content_type="application/json", body='{"country":"US"}'))
         await ctx.add_init_script(INIT)
         # warm the edge caches the clips depend on
         warm = await ctx.new_page()
