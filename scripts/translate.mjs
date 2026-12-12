@@ -1,6 +1,6 @@
 // Machine-translates the English dictionary into every language Google Translate offers
 // (one-off build step). Output: public/i18n/<code>.json + src/i18n/machine-list.json.
-// The four hand-checked languages (en, id, es, zh) are skipped. Placeholders ({0}) and product
+// The two hand-checked languages (en, id) are skipped. Placeholders ({0}) and product
 // terms are protected; a string whose placeholders do not survive falls back to English.
 // usage: node scripts/translate.mjs [codes...]
 import fs from "node:fs";

@@ -3,7 +3,7 @@
 // files the site serves and compare them with the memo, so the numbers cannot be edited afterwards unnoticed.
 //
 // usage: node scripts/attest.mjs
-//   BALLAST_DEVNET_KEYPAIR  path to a devnet keypair JSON (default ~/.config/solana/bersih-devnet.json)
+//   BALLAST_DEVNET_KEYPAIR  path to a devnet keypair JSON (default ~/.config/solana/id.json, the Solana CLI default)
 //   SOLANA_DEVNET_RPC       devnet RPC (default https://api.devnet.solana.com)
 // The secret key is read from disk only to sign. It is never printed or written anywhere.
 import fs from "node:fs";
@@ -22,7 +22,7 @@ for (const line of envText.split(/\r?\n/)) {
 const DATA = path.join(ROOT, "public", "data");
 const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr");
 const RPC = process.env.SOLANA_DEVNET_RPC || "https://api.devnet.solana.com";
-const KEYPAIR = process.env.BALLAST_DEVNET_KEYPAIR || path.join(os.homedir(), ".config", "solana", "bersih-devnet.json");
+const KEYPAIR = process.env.BALLAST_DEVNET_KEYPAIR || path.join(os.homedir(), ".config", "solana", "id.json");
 
 const sha256 = (s) => crypto.createHash("sha256").update(s).digest("hex");
 
