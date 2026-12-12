@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { I18nCtx, initialLang, hasChoice, geoLang, loadDict, localeOf, persistLang, DICTS, type Lang, type Dict } from "./i18n";
 import en from "./i18n/en";
 import { LangPicker } from "./LangPicker";
@@ -15,12 +15,20 @@ export default function App() {
   const [lang, setLangState] = useState<Lang>(initialLang);
   const [dict, setDict] = useState<Dict>(DICTS[lang] ?? en);
   const [loading, setLoading] = useState<Lang | null>(null);
+  // Only the latest request may land: a slow translation file must not overwrite a newer choice.
+  const wanted = useRef<Lang>(lang);
   const setLang = (l: Lang, save = true) => {
+    wanted.current = l;
     setLoading(l);
     loadDict(l)
-      .then((d) => { setDict(d); setLangState(l); persistLang(l, save); })
+      .then((d) => {
+        if (wanted.current !== l) return;
+        setDict(d);
+        setLangState(l);
+        persistLang(l, save);
+      })
       .catch(() => {})
-      .finally(() => setLoading(null));
+      .finally(() => { if (wanted.current === l) setLoading(null); });
   };
   useEffect(() => {
     if (!DICTS[lang]) setLang(lang, false);
