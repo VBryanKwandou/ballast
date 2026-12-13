@@ -170,6 +170,7 @@ export function BacktestSection({ bt, f }: { bt: Backtest | null; f: Fmt }) {
             <div><span>{t.backtest.gap}</span><b>{f.pct(s.summary.meanDiff)}</b></div>
           </div>
           <p className="dim">{t.backtest.periods(s.summary.periods)} · {t.backtest.hit(f.pctPlain(s.summary.hitRate))}</p>
+          <p className="bt-hint">{(t.attrib ?? en.attrib).hint(s.summary.tStat.toFixed(2))}</p>
         </div>
         <div className="bt-chart">
           <p className="bt-label">{t.backtest.chart}</p>

@@ -4,7 +4,8 @@ import en from "./i18n/en";
 import { LangPicker } from "./LangPicker";
 import { ThemeToggle } from "./ThemeToggle";
 import { WalletButton } from "./WalletConnect";
-import { Hull, Mark } from "./Hull";
+import { Mark } from "./Hull";
+import { HeroBars } from "./HeroBars";
 import { Board, Logo, Tag } from "./Board";
 import { Attrib } from "./Attrib";
 import { WalletSection, CheckSection, BacktestSection, MethodSection } from "./Sections";
@@ -113,7 +114,7 @@ export default function App() {
           <div className="hero-visual">
             {hero ? (
               <>
-                <Hull row={hero} f={f} />
+                <HeroBars row={hero} f={f} />
                 <p className="hook" aria-live="polite">{t.hero.hookLine(hero.sym, f.pctPlain(hero.metrics?.headlineYield), f.pct(hero.metrics?.netYield))}</p>
                 <div className="hook-stats">
                   <div><b className="up">{f.usd(hero.metrics?.holderRevenue)}</b><span>{t.hero.hookPaid}</span></div>

@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import type { Row, Fmt, Verdict } from "./data";
 import { VERDICTS } from "./data";
 import { useI18n } from "./i18n";
+import en from "./i18n/en";
+import { Attrib } from "./Attrib";
 
 type Key = "mcap" | "paid" | "diluted" | "headline" | "net";
 const val = (r: Row, k: Key) =>
@@ -29,6 +31,28 @@ export function Logo({ r, size = 28 }: { r: Pick<Row, "image" | "sym">; size?: n
   const [bad, setBad] = useState(false);
   if (!r.image || bad) return <span className="tlogo fallback" style={{ width: size, height: size }} aria-hidden="true">{r.sym.slice(0, 2)}</span>;
   return <img className="tlogo" src={r.image} alt="" width={size} height={size} loading="lazy" onError={() => setBad(true)} />;
+}
+
+function MintChip({ r }: { r: Row }) {
+  const { t } = useI18n();
+  const a = t.attrib ?? en.attrib;
+  const oc = r.onchain;
+  const label = oc ? (oc.mintAuthority ? a.mintOpen : a.mintFixed) + (oc.freezeAuthority ? ` · ${a.freezeOn}` : "") : a.explorer;
+  return (
+    <a className={`mint-chip ${oc?.mintAuthority ? "neg" : "pos"}`} href={`https://explorer.solana.com/address/${r.mint}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} title={a.explorer}>
+      {label} ↗
+    </a>
+  );
+}
+
+/** Net yield if the single largest one-day supply jump is taken out (same snapshot, same formula). */
+export function exJump(r: Row) {
+  const m = r.metrics, j = r.supplyJump?.jump ?? 0;
+  if (!m || j <= 0.05 || !m.price) return null;
+  const k = 365 / 90;
+  const s1 = m.supplyNow / (1 + j);
+  const dil = Math.max(0, (s1 - m.supplyThen) * m.price * k + (m.burned ?? 0));
+  return (m.holderRevenue - dil) / m.mcap;
 }
 
 export function Board({ rows, f, live }: { rows: Row[]; f: Fmt; live: boolean }) {
@@ -91,6 +115,7 @@ export function Board({ rows, f, live }: { rows: Row[]; f: Fmt; live: boolean })
                       <Logo r={r} />
                       <span><b>{r.sym}</b><small>{r.name}</small></span>
                     </button>
+                    {r.mint && <MintChip r={r} />}
                   </th>
                   <td className="num">{f.usd(r.mcap)}</td>
                   <td className="num up">{m && m.holderRevenue > 0 ? f.usd(m.holderRevenue) : <span className="dim">{t.board.none}</span>}</td>
@@ -153,9 +178,14 @@ export function Detail({ row, f, onClose }: { row: Row; f: Fmt; onClose: () => v
         <div className="sheet-stats">
           <div><span>{t.board.paid}</span><b className="up">{f.usd(m?.holderRevenue)}</b></div>
           <div><span>{t.board.diluted}</span><b className="down">{f.usd(m?.dilution)}</b></div>
-          <div><span>{t.board.net}</span><b className={m && m.netYield > 0 ? "pos" : "neg"}>{f.pct(m?.netYield)}</b></div>
           <div><span>{t.detail.pe}</span><b>{m?.headlinePE ? f.x(m.headlinePE) : "–"} → {m?.ballastPE ? f.x(m.ballastPE) : t.board.noPE}</b></div>
         </div>
+        <div className="sheet-stats jump-cmp">
+          <div><span>{(t.attrib ?? en.attrib).growth90}</span><b>{f.pct(m?.supplyGrowth)}</b></div>
+          <div><span>{(t.attrib ?? en.attrib).netAnn}</span><b className={m && m.netYield > 0 ? "pos" : "neg"}>{f.pct(m?.netYield)}</b></div>
+          {exJump(row) != null && row.supplyJump.at && <div><span>{(t.attrib ?? en.attrib).netExJump(f.day(row.supplyJump.at))}</span><b className={(exJump(row) ?? 0) > 0 ? "pos" : "neg"}>{f.pct(exJump(row))}</b></div>}
+        </div>
+        <Attrib />
         <p className="sheet-note">{!m || m.holderRevenue <= 0 ? t.detail.noRevenue : row.eaten && row.eaten > 0 ? t.detail.eaten(f.pctPlain(row.eaten)) : t.detail.noEat}</p>
         <h3>{t.detail.chartTitle}</h3>
         <div className="mini" role="img" aria-label={t.detail.chartTitle}>

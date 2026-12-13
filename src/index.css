@@ -364,3 +364,15 @@ p { text-wrap: pretty; }
 .attrib-block .attrib { margin: 0; }
 .attrib-src { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted, inherit); opacity: 0.85; }
 .proof-scope { margin: 8px 0 0; }
+.mint-chip { display: inline-block; margin: 4px 0 0 40px; font-size: 0.72rem; text-decoration: none; opacity: 0.85; white-space: nowrap; }
+.mint-chip:hover { opacity: 1; text-decoration: underline; }
+.jump-cmp { margin-top: 10px; }
+.bt-hint { margin: 8px 0 0; font-size: 0.85rem; }
+.hero-bars { display: grid; gap: 18px; padding: 28px 0 8px; }
+.hb-row { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.hb-label { font-size: 0.85rem; opacity: 0.8; }
+.hb-track { height: 34px; border-radius: 6px; background: color-mix(in srgb, currentColor 8%, transparent); overflow: hidden; }
+.hb-track i { display: block; height: 100%; border-radius: 6px; transition: width 0.6s ease; }
+.hb-track i.up { background: var(--up, #2f9e6f); }
+.hb-track i.down { background: var(--down, #d0573f); }
+.hb-row b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
