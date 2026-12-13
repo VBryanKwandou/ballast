@@ -6,6 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { WalletButton } from "./WalletConnect";
 import { Mark } from "./Hull";
 import { HeroBars } from "./HeroBars";
+import { LongTailSection } from "./LongTail";
 import { Board, Logo, Tag } from "./Board";
 import { Attrib } from "./Attrib";
 import { WalletSection, CheckSection, BacktestSection, MethodSection } from "./Sections";
@@ -147,6 +148,7 @@ export default function App() {
           <Attrib />
         </section>
 
+        <LongTailSection f={f} />
         <WalletSection rows={rows} f={f} />
         <CheckSection f={f} examples={rows.filter((r) => r.mint).slice(0, 4).map((r) => ({ sym: r.sym, mint: r.mint as string }))} />
         <BacktestSection bt={bt} f={f} />

@@ -180,6 +180,13 @@ const en = {
     growth90: "Supply change, 90 days (not annualized)",
     netAnn: "Net yield, annualized",
     netExJump: (d: string) => `Net yield without the ${d} jump`,
+    ltTitle: "Beyond the board: the long tail",
+    ltSub: "Solana-native tokens outside the 16 above that CoinGecko has 90 days of market cap history for. Only the new-supply half is computed here. Where DefiLlama has no holder revenue, the column says no data: unknown, not zero.",
+    ltSupply: "Supply change, 90 days",
+    ltCost: "New supply per year, % of market cap",
+    ltRevenue: "Paid to holders",
+    ltTracked: "Tracked: use Check a token",
+    ltAsOf: (d: string) => `Built ${d}. Not covered by the devnet stamp.`,
   },
   footer: {
     data: "Data powered by",
