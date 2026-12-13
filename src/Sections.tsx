@@ -5,6 +5,8 @@ import { checkStamp } from "./data";
 import { getJSON, isAddress } from "./data";
 import { useI18n } from "./i18n";
 import { Logo, Tag, Detail } from "./Board";
+import { Attrib } from "./Attrib";
+import en from "./i18n/en";
 
 type Holding = { sym: string; mint: string; amount: number };
 
@@ -133,13 +135,14 @@ export function CheckSection({ f, examples }: { f: Fmt; examples: { sym: string;
           </header>
           {m ? (
             <div className="sheet-stats">
-              <div><span>{t.board.paid}</span><b className="up">{f.usd(m.holderRevenue)}</b></div>
+              <div><span>{t.board.paid}</span>{res.llama ? <b className="up">{f.usd(m.holderRevenue)}</b> : <b className="dim">{(t.attrib ?? en.attrib).noData}</b>}</div>
               <div><span>{t.board.diluted}</span><b className="down">{f.usd(m.dilution)}</b></div>
               <div><span>{t.board.headline}</span><b>{f.pctPlain(m.headlineYield)}</b></div>
               <div><span>{t.board.net}</span><b className={m.netYield > 0 ? "pos" : "neg"}>{f.pct(m.netYield)}</b></div>
             </div>
           ) : <p className="dim">{t.verdict.unknownLong}</p>}
-          {!res.llama && <p className="dim">{t.check.noRevenue}</p>}
+          {!res.llama && <p className="dim">{(t.attrib ?? en.attrib).noDataNote}</p>}
+          <Attrib />
           {res.onchain && <p className="dim">{t.detail.mintAuth}: <span className={res.onchain.mintAuthority ? "neg" : "pos"}>{res.onchain.mintAuthority ? t.detail.mintOn : t.detail.mintOff}</span></p>}
         </div>
       )}
@@ -208,6 +211,7 @@ function StampCard({ a }: { a: NonNullable<Attest> }) {
     <div className="proof">
       <h3>{t.method.proofTitle}</h3>
       <p>{t.method.proof}</p>
+      <p className="proof-scope"><b>{(t.attrib ?? en.attrib).stampScope}</b></p>
       <dl className="facts proof-facts">
         <div><dt>{t.method.proofSnapshot}</dt><dd><code title={a.snapshotSha256}>{short(a.snapshotSha256)}</code></dd></div>
         <div><dt>{t.method.proofBacktest}</dt><dd><code title={a.backtestSha256}>{short(a.backtestSha256)}</code></dd></div>

@@ -165,8 +165,17 @@ const id: Dict = {
     verifyErr: "Solana devnet tidak bisa dihubungi. Coba lagi sebentar lagi.",
     proofTx: "Buka transaksinya",
   },
+  attrib: {
+    paid: "Dibayar ke pemegang: DefiLlama dailyHoldersRevenue",
+    supply: "Suplai baru: market cap ÷ harga dari CoinGecko",
+    chain: "Mint authority dan saldo: RPC Solana mainnet",
+    live: (d: string) => `Data live per ${d}. Cap devnet tidak mencakup angka ini.`,
+    stampScope: "Cap ini hanya untuk snapshot 11 Desember 2026, 17:33 UTC. Angka live di board tidak tercakup cap ini.",
+    noData: "Tidak ada data",
+    noDataNote: "DefiLlama tidak punya data pendapatan pemegang untuk token ini. Artinya tidak diketahui, bukan nol: net yield di bawah hanya menghitung suplai baru.",
+  },
   footer: {
-    data: "Data pasar oleh",
+    data: "Data powered by",
     revenue: "Pendapatan pemegang oleh DefiLlama. Data onchain dibaca dari Solana mainnet.",
     disclaimer: "Bukan nasihat keuangan. Ballast menggambarkan masa lalu, bukan meramal harga.",
     repo: "Kode sumber",

@@ -360,3 +360,7 @@ p { text-wrap: pretty; }
 .proof-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .proof-result { min-height: 24px; margin-top: 12px; font-size: 14px; }
 .proof-result span { display: inline-block; animation: fade-up 420ms var(--ease-out) both; }
+.attrib-block { margin-top: 14px; display: grid; gap: 4px; font-size: 0.82rem; }
+.attrib-block .attrib { margin: 0; }
+.attrib-src { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted, inherit); opacity: 0.85; }
+.proof-scope { margin: 8px 0 0; }

@@ -6,6 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { WalletButton } from "./WalletConnect";
 import { Hull, Mark } from "./Hull";
 import { Board, Logo, Tag } from "./Board";
+import { Attrib } from "./Attrib";
 import { WalletSection, CheckSection, BacktestSection, MethodSection } from "./Sections";
 import { fmt, getJSON, type Snapshot, type Backtest, type Attest, type Row } from "./data";
 
@@ -107,7 +108,7 @@ export default function App() {
               <a className="btn" href="#board">{t.hero.ctaBoard}</a>
               <a className="btn ghost" href="#wallet">{t.hero.ctaWallet}</a>
             </div>
-            {snap && <p className="asof">{t.hero.updated(f.date(snap.generatedAt))}</p>}
+            {snap && <p className="asof">{live ? (t.attrib ?? en.attrib).live(f.date(snap.generatedAt)) : t.hero.updated(f.date(snap.generatedAt))}</p>}
           </div>
           <div className="hero-visual">
             {hero ? (
@@ -119,6 +120,7 @@ export default function App() {
                   <div><b className="down">−{f.usd(hero.metrics?.dilution)}</b><span>{t.hero.hookDiluted}</span></div>
                   <div><b className={(hero.metrics?.net ?? 0) > 0 ? "pos" : "neg"}>{f.usd(hero.metrics?.net)}</b><span>{t.hero.hookNet}</span></div>
                 </div>
+                <Attrib />
                 <div className="picker" role="group" aria-label={t.hero.pick}>
                   {rows.map((r) => (
                     <button key={r.sym} type="button" aria-pressed={r.sym === hero.sym} onClick={() => setHeroSym(r.sym)} className={`v-${r.verdict}`}>
@@ -141,6 +143,7 @@ export default function App() {
             <p>{t.board.sub.replace("{0}", String(rows.length))}</p>
           </div>
           {rows.length ? <Board rows={rows} f={f} live={live} /> : <div className="table-skeleton" aria-hidden="true" />}
+          <Attrib />
         </section>
 
         <WalletSection rows={rows} f={f} />
@@ -151,13 +154,7 @@ export default function App() {
 
       <footer className="foot">
         <div className="foot-brand"><Mark size={22} /> Ballast</div>
-        <p className="attrib">
-          {t.footer.data}{" "}
-          <a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer" className="cg">
-            <img src="/coingecko.png" alt="" width="18" height="18" /> CoinGecko
-          </a>
-          . {t.footer.revenue}
-        </p>
+        <Attrib />
         <p className="dim">{t.footer.disclaimer}</p>
         <p className="dim"><a href={REPO} target="_blank" rel="noreferrer">{t.footer.repo}</a></p>
       </footer>

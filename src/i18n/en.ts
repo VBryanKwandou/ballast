@@ -164,8 +164,17 @@ const en = {
     verifyErr: "Could not reach Solana devnet. Try again in a moment.",
     proofTx: "Open the transaction",
   },
+  attrib: {
+    paid: "Paid to holders: DefiLlama dailyHoldersRevenue",
+    supply: "New supply: CoinGecko market cap ÷ price",
+    chain: "Mint authority and balances: Solana mainnet RPC",
+    live: (d: string) => `Live data as of ${d}. The devnet stamp does not cover these numbers.`,
+    stampScope: "This stamp covers only the snapshot of 11 December 2026, 17:33 UTC. The live numbers on the board are not covered by it.",
+    noData: "No data",
+    noDataNote: "DefiLlama has no holder revenue for this token. That means unknown, not zero: the net yield below counts new supply only.",
+  },
   footer: {
-    data: "Market data by",
+    data: "Data powered by",
     revenue: "Holder revenue by DefiLlama. Onchain reads from Solana mainnet.",
     disclaimer: "Not financial advice. Ballast describes the past; it does not predict prices.",
     repo: "Source code",
