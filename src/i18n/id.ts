@@ -181,6 +181,7 @@ const id: Dict = {
     growth90: "Perubahan suplai 90 hari (belum disetahunkan)",
     netAnn: "Net yield, disetahunkan",
     netExJump: (d: string) => `Net yield tanpa lonjakan ${d}`,
+    burnSrc: (p: string, d: string) => `Porsi burn ${p}, ditulis manual dari metodologi DefiLlama, dicek ${d}`,
     ltTitle: "Di luar board: ekor panjang",
     ltSub: "Token asli Solana di luar 16 di atas yang punya riwayat market cap 90 hari di CoinGecko. Di sini hanya sisi suplai baru yang dihitung. Kalau DefiLlama tidak punya pendapatan pemegang, kolomnya bertulis tidak ada data: tidak diketahui, bukan nol.",
     ltSupply: "Perubahan suplai 90 hari",

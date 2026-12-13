@@ -364,7 +364,7 @@ p { text-wrap: pretty; }
 .attrib-block .attrib { margin: 0; }
 .attrib-src { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted, inherit); opacity: 0.85; }
 .proof-scope { margin: 8px 0 0; }
-.mint-chip { display: inline-block; margin: 4px 0 0 40px; font-size: 0.72rem; text-decoration: none; opacity: 0.85; white-space: nowrap; }
+.mint-chip { display: block; margin: 4px 0 0 40px; font-size: 0.72rem; text-decoration: none; opacity: 0.85; white-space: nowrap; }
 .mint-chip:hover { opacity: 1; text-decoration: underline; }
 .jump-cmp { margin-top: 10px; }
 .bt-hint { margin: 8px 0 0; font-size: 0.85rem; }

@@ -5,6 +5,7 @@ import { VERDICTS } from "./data";
 import { useI18n } from "./i18n";
 import en from "./i18n/en";
 import { Attrib } from "./Attrib";
+import { BURN_SRC } from "./burn";
 
 type Key = "mcap" | "paid" | "diluted" | "headline" | "net";
 const val = (r: Row, k: Key) =>
@@ -116,6 +117,7 @@ export function Board({ rows, f, live }: { rows: Row[]; f: Fmt; live: boolean })
                       <span><b>{r.sym}</b><small>{r.name}</small></span>
                     </button>
                     {r.mint && <MintChip r={r} />}
+                    {r.burn && BURN_SRC[r.sym] ? <a className="mint-chip" href={BURN_SRC[r.sym].url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>{(t.attrib ?? en.attrib).burnSrc(f.pctPlain(r.burn), BURN_SRC[r.sym].checked)} ↗</a> : null}
                   </th>
                   <td className="num">{f.usd(r.mcap)}</td>
                   <td className="num up">{m && m.holderRevenue > 0 ? f.usd(m.holderRevenue) : <span className="dim">{t.board.none}</span>}</td>
@@ -200,7 +202,7 @@ export function Detail({ row, f, onClose }: { row: Row; f: Fmt; onClose: () => v
         <p className="legend"><span className="lg up" />{t.detail.paid}<span className="lg down" />{t.detail.diluted}</p>
         <dl className="facts">
           <div><dt>{t.detail.supply}</dt><dd>{f.num(m?.supplyThen)} → {f.num(m?.supplyNow)} ({f.pct(m?.supplyGrowth)})</dd></div>
-          {row.burn ? <div><dt>{t.detail.burnT}</dt><dd>{t.detail.burn(f.pctPlain(row.burn), f.usd(m?.burned))}</dd></div> : null}
+          {row.burn ? <div><dt>{t.detail.burnT}</dt><dd>{t.detail.burn(f.pctPlain(row.burn), f.usd(m?.burned))}{BURN_SRC[row.sym] && <> · <a href={BURN_SRC[row.sym].url} target="_blank" rel="noreferrer">{(t.attrib ?? en.attrib).burnSrc(f.pctPlain(row.burn), BURN_SRC[row.sym].checked)} ↗</a></>}</dd></div> : null}
           {row.supplyJump?.jump > 0.05 && row.supplyJump.at && <div className="warn"><dt>!</dt><dd>{t.detail.jump(f.pctPlain(row.supplyJump.jump), f.day(row.supplyJump.at))}</dd></div>}
           <div><dt>{t.detail.overhang}</dt><dd>{f.pctPlain(row.overhang)}</dd></div>
         </dl>
