@@ -152,7 +152,7 @@ The name comes from shipping: ballast is the weight that keeps a ship upright. A
 
 ## 4. A five-minute walkthrough
 
-This is the path a first-time visitor (or a judge) can follow. The numbers below come from the stamped snapshot of 11 December 2026; the live board may differ slightly because it refreshes from CoinGecko every hour.
+This is the path a first-time visitor or reviewer can follow. The numbers below come from the stamped snapshot of 11 December 2026; the live board may differ slightly because it refreshes from CoinGecko every hour.
 
 **Minute 0: open the site.** Go to https://ballast-yield.vercel.app. The page opens in the language of your country (English from the United States, French from France, Arabic from Saudi Arabia, and so on). You can change it any time with the language button in the header.
 

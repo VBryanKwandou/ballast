@@ -29,7 +29,7 @@
   {
    "id": "l05",
    "scene": "formula",
-   "duration": 13.95,
+   "duration": 14.877,
    "caption": "Ballast puts them side by side: holder payouts (DefiLlama) minus the value of new tokens (CoinGecko supply history), over market cap."
   },
   {
@@ -47,7 +47,7 @@
   {
    "id": "l08",
    "scene": "board",
-   "duration": 9.68,
+   "duration": 9.73,
    "caption": "Five are traps. Meteora shows 6.5%. Net: \u22128.6%."
   },
   {
@@ -59,13 +59,13 @@
   {
    "id": "l10",
    "scene": "check",
-   "duration": 8.055,
+   "duration": 8.562,
    "caption": "Paste any Solana token's mint address. Live lookup through the CoinGecko API."
   },
   {
    "id": "l11",
    "scene": "wallet",
-   "duration": 12.122,
+   "duration": 12.117,
    "caption": "Paste an address or connect a wallet. Balances read from Solana mainnet. Read-only, nothing to sign."
   },
   {
@@ -93,5 +93,5 @@
    "caption": "Before you buy a token for its yield, subtract the new supply."
   }
  ],
- "speech_total": 125.84
+ "speech_total": 127.31
 }

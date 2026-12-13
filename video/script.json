@@ -30,7 +30,7 @@
     {
       "id": "l05",
       "scene": "formula",
-      "text": "Ballast puts them side by side. It takes what a token pays its holders, from DefiLlama, subtracts the value of new tokens, from CoinGecko's supply history, and divides by market cap. What's left is net holder yield: the part you keep.",
+      "text": "So we built Ballast, to put them side by side. It takes what a token pays its holders, from DeFi Llama, subtracts the value of new tokens, from CoinGecko’s supply history, and divides by market cap. What’s left is net holder yield: the part you keep.",
       "caption": "Ballast puts them side by side: holder payouts (DefiLlama) minus the value of new tokens (CoinGecko supply history), over market cap."
     },
     {
@@ -48,7 +48,7 @@
     {
       "id": "l08",
       "scene": "board",
-      "text": "Five tokens are traps. They look cheap on buybacks, then give it back in new supply. Meteora shows six and a half percent. Net, it's minus eight point six.",
+      "text": "Five tokens are traps. They look cheap on buybacks, then give it back through new supply. Meteora shows six and a half percent. Net, it’s minus eight point six.",
       "caption": "Five are traps. Meteora shows 6.5%. Net: −8.6%."
     },
     {
@@ -60,13 +60,13 @@
     {
       "id": "l10",
       "scene": "check",
-      "text": "Not on the board? Paste the mint address of any Solana token. Ballast looks it up through the CoinGecko API, and runs the same math, live.",
+      "text": "Not on the board? Paste the mint address of any Solana token, and Ballast looks it up through the CoinGecko API, then runs the same math, live.",
       "caption": "Paste any Solana token's mint address. Live lookup through the CoinGecko API."
     },
     {
       "id": "l11",
       "scene": "wallet",
-      "text": "Or check a wallet. Paste an address, or connect Phantom, Sol-flare, or another Solana wallet. Ballast reads your balances from Solana main net and scores what you hold. It's read-only. Nothing to sign.",
+      "text": "Or check a wallet. Paste an address, or connect Phantom, Solflare, or another Solana wallet. Ballast reads your balances from Solana mainnet and scores what you hold. It’s read-only. Nothing to sign.",
       "caption": "Paste an address or connect a wallet. Balances read from Solana mainnet. Read-only, nothing to sign."
     },
     {

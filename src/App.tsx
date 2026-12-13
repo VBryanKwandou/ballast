@@ -159,7 +159,7 @@ export default function App() {
           . {t.footer.revenue}
         </p>
         <p className="dim">{t.footer.disclaimer}</p>
-        <p className="dim">{t.footer.built} <a href={REPO} target="_blank" rel="noreferrer">{t.footer.repo}</a></p>
+        <p className="dim"><a href={REPO} target="_blank" rel="noreferrer">{t.footer.repo}</a></p>
       </footer>
     </I18nCtx.Provider>
   );

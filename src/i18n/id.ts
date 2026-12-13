@@ -170,7 +170,7 @@ const id: Dict = {
     revenue: "Pendapatan pemegang oleh DefiLlama. Data onchain dibaca dari Solana mainnet.",
     disclaimer: "Bukan nasihat keuangan. Ballast menggambarkan masa lalu, bukan meramal harga.",
     repo: "Kode sumber",
-    built: "Dibuat untuk track CoinGecko API di Solana.",
+    built: "Dibangun dengan CoinGecko API dan Solana.",
   },
   common: { yr: "/ thn", na: "t/a", retry: "Coba lagi" },
 };

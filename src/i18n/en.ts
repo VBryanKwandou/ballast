@@ -169,7 +169,7 @@ const en = {
     revenue: "Holder revenue by DefiLlama. Onchain reads from Solana mainnet.",
     disclaimer: "Not financial advice. Ballast describes the past; it does not predict prices.",
     repo: "Source code",
-    built: "Built for the CoinGecko API track on Solana.",
+    built: "Built on the CoinGecko API and Solana.",
   },
   common: { yr: "/ yr", na: "n/a", retry: "Try again" },
 };

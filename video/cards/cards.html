@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ballast video cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* Same tokens as src/index.css (dark theme) so the cards and the recorded site read as one piece. */
+  :root {
+    --bg: #07151b; --panel: #0d222a; --line: #1b3843; --line-2: #26505e;
+    --text: #e7f0ee; --text-2: #b9ccca; --muted: #86a2a4;
+    --amber: #e0aa45; --pos: #4fd1a5; --neg: #ff6f5b;
+    --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.on { display: block; }
+  .kicker { font-family: var(--mono); font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+  .num { font-family: var(--serif); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-variation-settings: "opsz" 144; line-height: 0.9; }
+  .sub { font-size: 34px; color: var(--text-2); line-height: 1.35; }
+  .src { font-family: var(--mono); font-size: 18px; color: var(--muted); letter-spacing: 0.02em; }
+  .fade { opacity: 0; }
+
+  /* hook */
+  #hook .k1 { position: absolute; left: 160px; top: 250px; }
+  #hook .big1 { position: absolute; left: 150px; top: 300px; font-size: 300px; transform-origin: 0 0; }
+  #hook .strike { position: absolute; left: 150px; height: 10px; background: var(--neg); transform-origin: 0 50%; }
+  #hook .s1 { position: absolute; left: 160px; top: 640px; width: 1300px; }
+  #hook .k2 { position: absolute; left: 160px; top: 520px; color: var(--neg); }
+  #hook .big2 { position: absolute; left: 150px; top: 570px; font-size: 300px; color: var(--neg); }
+  #hook .s2 { position: absolute; left: 160px; top: 880px; width: 1400px; }
+
+  /* problem */
+  #problem .k { position: absolute; left: 160px; top: 170px; }
+  #problem .row { position: absolute; left: 160px; width: 1600px; height: 120px; }
+  #problem .row .lab { position: absolute; left: 0; top: 18px; width: 420px; }
+  #problem .row .lab b { display: block; font-weight: 600; font-size: 36px; color: var(--text); margin-bottom: 8px; }
+  #problem .row .bar { position: absolute; left: 440px; top: 22px; height: 64px; border-radius: 8px; transform-origin: 0 50%; }
+  #problem .row .val { position: absolute; top: 24px; font-family: var(--mono); font-weight: 600; font-size: 48px; font-variant-numeric: tabular-nums; }
+  #problem .gap { position: absolute; border-left: 3px solid var(--neg); border-right: 3px solid var(--neg); border-bottom: 3px solid var(--neg); height: 26px; }
+  #problem .gapv { position: absolute; font-family: var(--mono); font-size: 30px; color: var(--neg); font-weight: 600; }
+  #problem .line1 { position: absolute; left: 160px; top: 720px; font-family: var(--serif); font-size: 64px; font-weight: 560; letter-spacing: -0.015em; line-height: 1.1; width: 1600px; }
+  #problem .line1 em { font-style: normal; color: var(--amber); }
+  #problem .line2 { position: absolute; left: 160px; top: 900px; }
+
+  /* formula */
+  #formula .brand { position: absolute; left: 0; right: 0; top: 190px; display: flex; justify-content: center; align-items: center; gap: 28px; }
+  #formula .brand span { font-family: var(--serif); font-size: 104px; font-weight: 640; letter-spacing: -0.02em; }
+  #formula .eq { position: absolute; left: 0; right: 0; top: 470px; display: flex; justify-content: center; align-items: flex-start; gap: 26px; }
+  #formula .term { text-align: center; }
+  #formula .term .box { border: 2px solid var(--line-2); border-radius: 14px; padding: 22px 34px; font-size: 44px; font-weight: 600; background: var(--panel); white-space: nowrap; }
+  #formula .term .src { margin-top: 14px; }
+  #formula .op { font-family: var(--mono); font-size: 64px; color: var(--muted); padding-top: 12px; }
+  #formula .res { position: absolute; left: 0; right: 0; top: 760px; text-align: center; }
+  #formula .res b { font-family: var(--serif); font-size: 84px; font-weight: 620; color: var(--amber); letter-spacing: -0.015em; }
+  #formula .res .sub { margin-top: 10px; }
+
+  /* end */
+  #end .line { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-family: var(--serif); font-size: 76px; font-weight: 560; line-height: 1.12; letter-spacing: -0.015em; }
+  #end .brand { position: absolute; left: 0; right: 0; top: 520px; display: flex; justify-content: center; align-items: center; gap: 26px; }
+  #end .brand span { font-family: var(--serif); font-size: 96px; font-weight: 640; letter-spacing: -0.02em; }
+  #end .url { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-family: var(--mono); font-size: 46px; color: var(--amber); font-weight: 500; }
+  #end .url small { display: block; margin-top: 16px; font-family: var(--sans); font-size: 28px; color: var(--text-2); }
+  #end .foot { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; justify-content: center; align-items: center; gap: 18px; }
+  #end .foot img { height: 34px; }
+  #end .foot .src { font-size: 19px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0d222a"/><circle cx="16" cy="15" r="9" fill="none" stroke="#e0aa45" stroke-width="2.6"/><path d="M4 15h24" stroke="#e0aa45" stroke-width="2.6" stroke-linecap="round"/><path d="M11 22h10l-1.8 3.6h-6.4z" fill="#e0aa45"/></symbol>
+</svg>
+
+<section class="scene" id="hook">
+  <div class="kicker k1">ORE · buyback yield, annualised</div>
+  <div class="num big1">104%</div>
+  <div class="strike"></div>
+  <div class="sub s1">What ORE pays its holders in buybacks, on paper.</div>
+  <div class="kicker k2">What holders kept, net of new supply</div>
+  <div class="num big2">−19.2%</div>
+  <div class="sub s2">Same token, same 90 days. Source: DefiLlama and CoinGecko.</div>
+</section>
+
+<section class="scene" id="problem">
+  <div class="kicker k">ORE · last 90 days, annualised</div>
+  <div class="row r1" style="top:300px">
+    <div class="lab"><b>Paid to holders</b><span class="src">DefiLlama · holders revenue</span></div>
+    <div class="bar" style="background:var(--pos)"></div>
+    <div class="val" style="color:var(--pos)">$39.8M</div>
+  </div>
+  <div class="row r2" style="top:450px">
+    <div class="lab"><b>New ORE minted</b><span class="src">CoinGecko · supply history</span></div>
+    <div class="bar" style="background:var(--neg)"></div>
+    <div class="val" style="color:var(--neg)">$47.1M</div>
+  </div>
+  <div class="gap"></div>
+  <div class="gapv">−$7.3M a year</div>
+  <div class="line1">A buyback smaller than the new supply isn’t a yield. <em>It’s a leak.</em></div>
+  <div class="sub line2">No screen puts the two numbers side by side.</div>
+</section>
+
+<section class="scene" id="formula">
+  <div class="brand"><svg width="120" height="120"><use href="#logo"/></svg><span>Ballast</span></div>
+  <div class="eq">
+    <div class="op o0">(</div>
+    <div class="term t1"><div class="box">Holder payouts</div><div class="src">DefiLlama</div></div>
+    <div class="op o1">−</div>
+    <div class="term t2"><div class="box">Value of new tokens</div><div class="src">CoinGecko supply history</div></div>
+    <div class="op o2">)  ÷</div>
+    <div class="term t3"><div class="box">Market cap</div><div class="src">CoinGecko</div></div>
+  </div>
+  <div class="res"><b>= Net holder yield</b><div class="sub">the part you keep</div></div>
+</section>
+
+<section class="scene" id="end">
+  <div class="line">Before you buy a token for its yield,<br />subtract the new supply.</div>
+  <div class="brand"><svg width="110" height="110"><use href="#logo"/></svg><span>Ballast</span></div>
+  <div class="url">ballast-yield.vercel.app<small>Free. Read-only. Nothing to sign.</small></div>
+  <div class="foot">
+    <img src="../../public/coingecko.png" alt="CoinGecko" />
+    <span class="src">Market data from the CoinGecko API · holder revenue from DefiLlama · snapshot stamped on Solana devnet · music: “Focus on Yourself”, Eugenio Mininni (Mixkit)</span>
+  </div>
+</section>
+
+<script>
+  // Deterministic renderer: render(scene, t, cues) sets every animated property from t, so each video frame is exact.
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const outC = (k) => 1 - Math.pow(1 - k, 3);
+  const prog = (t, a, d) => outC(clamp((t - a) / d));
+  const $ = (s) => document.querySelector(s);
+  const show = (el, k, dy = 24) => { el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * dy}px)`; };
+
+  const R = {
+    hook(t, c) {
+      const k1 = prog(t, c.num - 0.15, 0.45);
+      show($("#hook .k1"), k1, 12);
+      const kc = prog(t, c.num, 0.95);
+      const big1 = $("#hook .big1");
+      big1.textContent = (kc < 1 ? Math.round(104 * kc) : 104) + "%";
+      big1.style.opacity = prog(t, c.num - 0.1, 0.3);
+      show($("#hook .s1"), prog(t, c.paper, 0.5));
+      // second beat: the 104% shrinks up and is struck through, the net number lands below
+      const m = prog(t, c.kept, 0.6);
+      const sc = 1 - 0.55 * m;
+      big1.style.transform = `translateY(${-110 * m}px) scale(${sc})`;
+      const s1 = $("#hook .s1");
+      s1.style.opacity = Math.min(prog(t, c.paper, 0.5), 1 - m);
+      const st = $("#hook .strike");
+      const w = big1.getBoundingClientRect().width;
+      st.style.top = (300 - 110 * m + 135 * sc) + "px";
+      st.style.width = w + "px";
+      st.style.transform = `scaleX(${prog(t, c.kept + 0.35, 0.45)})`;
+      show($("#hook .k1"), k1 * (1 - m * 0.4), 12);
+      $("#hook .k1").style.transform = `translateY(${-110 * m + (1 - k1) * 12}px)`;
+      show($("#hook .k2"), prog(t, c.kept + 0.5, 0.5), 12);
+      show($("#hook .big2"), prog(t, c.kept + 0.6, 0.6), 30);
+      show($("#hook .s2"), prog(t, c.kept + 1.5, 0.6), 12);
+    },
+    problem(t, c) {
+      show($("#problem .k"), prog(t, 0.1, 0.5), 12);
+      const full = 1000, b1 = full * 39.8 / 47.12;
+      const rows = [[".r1", c.paid, b1], [".r2", c.minted, full]];
+      for (const [sel, at, w] of rows) {
+        const row = $("#problem " + sel);
+        show(row.querySelector(".lab"), prog(t, at - 0.1, 0.5), 12);
+        const g = prog(t, at + 0.1, 1.1);
+        const bar = row.querySelector(".bar");
+        bar.style.width = w + "px";
+        bar.style.transform = `scaleX(${g})`;
+        const v = row.querySelector(".val");
+        v.style.left = (440 + w * g + 24) + "px";
+        v.style.opacity = prog(t, at + 0.25, 0.4);
+      }
+      const gk = prog(t, c.gap, 0.5);
+      const gap = $("#problem .gap");
+      Object.assign(gap.style, { left: (160 + 440 + b1) + "px", top: (450 + 22 + 64 + 14) + "px", width: (full - b1) + "px", opacity: gk });
+      const gv = $("#problem .gapv");
+      Object.assign(gv.style, { left: (160 + 440 + b1 - 40) + "px", top: (450 + 22 + 64 + 52) + "px" });
+      show(gv, gk, 8);
+      const l1 = $("#problem .line1");
+      show(l1, prog(t, c.leak, 0.6), 18);
+      l1.querySelector("em").style.opacity = prog(t, c.leak2, 0.35);
+      show($("#problem .line2"), prog(t, c.side, 0.5), 10);
+    },
+    formula(t, c) {
+      show($("#formula .brand"), prog(t, c.brand, 0.7), 20);
+      const parts = [[".o0", c.t1], [".t1", c.t1], [".o1", c.t2], [".t2", c.t2], [".o2", c.t3], [".t3", c.t3]];
+      for (const [sel, at] of parts) show($("#formula " + sel), prog(t, at, 0.55), 18);
+      show($("#formula .res"), prog(t, c.res, 0.6), 18);
+    },
+    end(t, c) {
+      show($("#end .line"), prog(t, c.line, 0.7), 18);
+      show($("#end .brand"), prog(t, c.brand, 0.6), 16);
+      show($("#end .url"), prog(t, c.url, 0.6), 12);
+      show($("#end .foot"), prog(t, c.url + 0.4, 0.6), 8);
+      // fade to background over the last second
+      document.querySelector("#end").style.opacity = 1 - clamp((t - (c.out - 1.0)) / 1.0);
+    },
+  };
+  window.render = (scene, t, cues) => {
+    document.querySelectorAll(".scene").forEach((s) => s.classList.toggle("on", s.id === scene));
+    R[scene](t, cues);
+  };
+</script>
+</body>
+</html>
