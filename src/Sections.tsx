@@ -56,7 +56,7 @@ export function WalletSection({ rows, f }: { rows: Row[]; f: Fmt }) {
       </div>
       <form className="addr-form" onSubmit={submit}>
         <label className="sr" htmlFor="addr">{t.wallet.paste}</label>
-        <input id="addr" value={addr} onChange={(e) => { setAddr(e.target.value); setState("idle"); }} placeholder={t.wallet.paste} spellCheck={false} autoComplete="off" />
+        <input id="addr" name="wallet" value={addr} onChange={(e) => { setAddr(e.target.value); setState("idle"); }} placeholder={t.wallet.paste} spellCheck={false} autoComplete="off" />
         <button className="btn" type="submit" disabled={state === "loading"}>{state === "loading" ? t.wallet.reading : t.wallet.check}</button>
       </form>
       {state === "invalid" && <p className="msg neg" role="alert">{t.wallet.invalid}</p>}
@@ -114,7 +114,7 @@ export function CheckSection({ f, examples }: { f: Fmt; examples: { sym: string;
       </div>
       <form className="addr-form" onSubmit={(e) => { e.preventDefault(); run(mint); }}>
         <label className="sr" htmlFor="mint">{t.check.paste}</label>
-        <input id="mint" value={mint} onChange={(e) => { setMint(e.target.value); setState("idle"); }} placeholder={t.check.paste} spellCheck={false} autoComplete="off" />
+        <input id="mint" name="mint" value={mint} onChange={(e) => { setMint(e.target.value); setState("idle"); }} placeholder={t.check.paste} spellCheck={false} autoComplete="off" />
         <button className="btn" type="submit" disabled={state === "loading"}>{state === "loading" ? t.check.reading : t.check.go}</button>
       </form>
       <p className="examples">

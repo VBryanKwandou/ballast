@@ -83,6 +83,8 @@ export function LangPicker() {
           <div className="lp-head">
             <input
               ref={input}
+              id="ballast-lang-search"
+              name="lang-search"
               type="search"
               value={q}
               placeholder={t.langs.search.replace("200+", String(LANG_COUNT))}
