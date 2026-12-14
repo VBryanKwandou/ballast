@@ -21,6 +21,8 @@ Ballast shows what holders of Solana protocol tokens really earn. It takes the m
 | ![Ballast home screen: what ORE pays holders against the new supply it releases, with the CoinGecko attribution and sources under the numbers](docs/screenshots/desktop-dark.png) | ![Token sheet: supply change, annualized net yield and the same without the one-day jump](docs/screenshots/detail.png) |
 | ![The devnet stamp panel and the stamp transaction on Solana Explorer](docs/screenshots/devnet-stamp.png) | ![The long-tail table: tokens beyond the board, holder revenue marked no data](docs/screenshots/longtail.png) |
 
+Additional screenshot: [Phone layout, dark theme](docs/screenshots/mobile-dark.png)
+
 ## 1. The metric
 
 ```
