@@ -12,7 +12,7 @@ import { Attrib } from "./Attrib";
 import { WalletSection, CheckSection, BacktestSection, MethodSection } from "./Sections";
 import { fmt, getJSON, type Snapshot, type Backtest, type Attest, type Row } from "./data";
 
-const REPO = "https://github.com/bryankwandou/ballast";
+const REPO = "https://github.com/VBryanKwandou/ballast";
 
 export default function App() {
   const [lang, setLangState] = useState<Lang>(initialLang);

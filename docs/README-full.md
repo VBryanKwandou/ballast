@@ -7,8 +7,8 @@ Ballast shows what holders of Solana protocol tokens really earn. It takes the m
 | | |
 |---|---|
 | Live app | **https://ballast-yield.vercel.app** |
-| Source code | https://github.com/bryankwandou/ballast |
-| Demo video (2:19) | https://x.com/nayrbryanGaming/status/2132018546746253749 · [MP4 download](https://github.com/bryankwandou/ballast/releases/download/demo-video/ballast-walkthrough.mp4) |
+| Source code | https://github.com/VBryanKwandou/ballast |
+| Demo video (2:19) | https://x.com/nayrbryanGaming/status/2132018546746253749 · [MP4 download](https://github.com/VBryanKwandou/ballast/releases/download/demo-video/ballast-walkthrough.mp4) |
 | Data stamp on Solana devnet | [`26yj9oDF…XccY8q`](https://explorer.solana.com/tx/26yj9oDFDsNoADikm5RkRwTFvT8s4JFGYM98NnsAg1gSdJbUV62Qpr9zQ6wzeaCuoWZP5uApsmDC8vCHv9XccY8q?cluster=devnet), slot 531,982,810 |
 | Data as of | 11 December 2026, 17:33 UTC (stamped snapshot). The live board refreshes from CoinGecko at most once an hour, and the devnet stamp does not cover the live numbers |
 | Languages | English (default for visitors from the US), Bahasa Indonesia, and 247 machine translations: 249 in total, picked automatically from the visitor's country and browser |
@@ -2351,7 +2351,7 @@ Open an issue on the GitHub repository. For anything sensitive, open an issue th
 ### 20.2 Steps
 
 ```bash
-git clone https://github.com/bryankwandou/ballast.git
+git clone https://github.com/VBryanKwandou/ballast.git
 cd ballast
 npm install
 cp .env.example .env        # then put your key after COINGECKO_API_KEY=
@@ -2704,7 +2704,7 @@ Ballast menunjukkan berapa yang benar-benar diterima pemegang token protokol Sol
 | | |
 |---|---|
 | Aplikasi | **https://ballast-yield.vercel.app** |
-| Kode sumber | https://github.com/bryankwandou/ballast |
+| Kode sumber | https://github.com/VBryanKwandou/ballast |
 | Cap data di Solana devnet | [`26yj9oDF…XccY8q`](https://explorer.solana.com/tx/26yj9oDFDsNoADikm5RkRwTFvT8s4JFGYM98NnsAg1gSdJbUV62Qpr9zQ6wzeaCuoWZP5uApsmDC8vCHv9XccY8q?cluster=devnet), slot 531,982,810 |
 | Data per | 11 Desember 2026, 17:33 UTC (snapshot yang dicap); papan langsung diperbarui dari CoinGecko paling sering sekali per jam |
 | Track | CoinGecko API × Solana, Analytics |
@@ -5046,7 +5046,7 @@ Buka issue di repositori GitHub. Untuk hal yang sensitif, buka issue yang memint
 ### 20.2 Langkah
 
 ```bash
-git clone https://github.com/bryankwandou/ballast.git
+git clone https://github.com/VBryanKwandou/ballast.git
 cd ballast
 npm install
 cp .env.example .env        # lalu isi key Anda setelah COINGECKO_API_KEY=
